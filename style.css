@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* ===== BODY VA FON ===== */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+
+/* ===== KONTAINER ===== */
+.container {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 40px 60px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== SASSIY H1 ===== */
+h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGlow 2s infinite alternate;
+}
+
+/* ===== CHALLENGE MATNI ===== */
+#challenge-text {
+  font-size: 1.5rem;
+  margin: 25px 0;
+  min-height: 70px;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: all 0.6s ease;
+}
+
+#challenge-text.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== TUGMA ===== */
+button {
+  padding: 18px 40px;
+  font-size: 1.2rem;
+  margin-top: 20px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  background: linear-gradient(45deg, #00c3ff, #ffff1c, #ff00d4);
+  background-size: 200% 200%;
+  color: #fff;
+  font-weight: bold;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+}
+
+button:hover {
+  animation: btnHover 1.5s infinite;
+  transform: scale(1.1) rotateZ(1deg);
+}
+
+/* ===== SCORE ===== */
+#score {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  color: #ffdd00;
+  text-shadow: 0 0 8px #ffdd00;
+}
+
+/* ===== ANIMATSIYALAR ===== */
+@keyframes textGlow {
+  0% { text-shadow: 0 0 5px #ff8a00, 0 0 10px #ff8a00; }
+  100% { text-shadow: 0 0 20px #e52e71, 0 0 30px #e52e71; }
+}
+
+@keyframes btnHover {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== CONFETTI EFFECT ===== */
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #ffdd00;
+  top: 0;
+  animation: confettiFall 1.5s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(400px) rotate(360deg); opacity: 0; }
+}
